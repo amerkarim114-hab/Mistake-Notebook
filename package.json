@@ -1,0 +1,9 @@
+{
+  "name": "mistake-notebook",
+  "version": "1.0.0",
+  "description": "Error log with cause analytics and spaced review, for exam students.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}

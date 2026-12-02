@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر الأخطاء | Mistake Notebook</title>
+<meta name="description" content="سجّل أخطاءك في المذاكرة والامتحانات، اعرف سبب كل غلطة، وراجعها بالتكرار المتباعد لحد ما تثبت.">
+<meta name="theme-color" content="#1e1b3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e1b3a'/%3E%3Cpath d='M9 8h14v16H9z' fill='none' stroke='%23f0abfc' stroke-width='2.5'/%3E%3Cpath d='M12 13h8M12 17h5' stroke='%23f0abfc' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">دفتر الأخطاء <span class="en">Mistake Notebook</span></div>
+  <a class="back" href="https://eng-amer-karim.vercel.app/">← موقع بشمهندس عامر كريم</a>
+</header>
+<main>
+  <nav class="tabs" role="tablist" aria-label="الأقسام">
+    <button role="tab" data-tab="add" aria-selected="true">سجّل غلطة</button>
+    <button role="tab" data-tab="review" aria-selected="false">مراجعة اليوم <span id="dueN" class="badge">0</span></button>
+    <button role="tab" data-tab="log" aria-selected="false">السجل</button>
+    <button role="tab" data-tab="stats" aria-selected="false">التحليل</button>
+    <button role="tab" data-tab="data" aria-selected="false">البيانات</button>
+  </nav>
+
+  <section data-panel="add">
+    <form id="form" autocomplete="off">
+      <div class="grid2">
+        <div><label for="subject">المادة</label><select id="subject"></select></div>
+        <div><label for="chapter">الدرس أو الباب (اختياري)</label><input id="chapter" maxlength="80"></div>
+      </div>
+      <label for="question">السؤال</label><textarea id="question" rows="3" required></textarea>
+      <div class="grid2">
+        <div><label for="myAnswer">إجابتي (اختياري)</label><textarea id="myAnswer" rows="2"></textarea></div>
+        <div><label for="correct">الإجابة الصح وإزاي توصلها</label><textarea id="correct" rows="2" required></textarea></div>
+      </div>
+      <label for="cause">سبب الغلطة</label><select id="cause"></select>
+      <label for="note">ملاحظة لنفسي (اختياري)</label><input id="note" maxlength="200">
+      <div class="row"><button class="btn" type="submit">احفظ</button></div>
+      <p id="saved" class="ok" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section data-panel="review" hidden>
+    <div id="reviewBox" aria-live="polite"></div>
+  </section>
+
+  <section data-panel="log" hidden>
+    <div class="grid3">
+      <div><label for="fSubject">المادة</label><select id="fSubject"></select></div>
+      <div><label for="fCause">السبب</label><select id="fCause"></select></div>
+      <div><label for="fText">بحث</label><input id="fText" type="search"></div>
+    </div>
+    <ul id="list" class="list"></ul>
+  </section>
+
+  <section data-panel="stats" hidden><div id="statsBox"></div></section>
+
+  <section data-panel="data" hidden>
+    <p>البيانات محفوظة في متصفحك بس (مفيش سيرفر ولا حساب). خد نسخة احتياطية من وقت للتاني.</p>
+    <div class="row"><button id="exp" class="btn" type="button">نزّل نسخة (JSON)</button>
+    <label class="btn ghost filebtn">استرجع من ملف<input id="imp" type="file" accept="application/json,.json" hidden></label></div>
+    <p id="dataMsg" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
