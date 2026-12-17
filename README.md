@@ -1,3 +1,11 @@
+<!-- ak-author -->
+<p align="center">
+  <a href="https://eng-amer-karim.vercel.app"><img src="author.png" width="88" height="88" alt="Eng. Amer Karim"></a><br>
+  <a href="https://eng-amer-karim.vercel.app"><b>Eng. Amer Karim</b> — Senior 2027 · One Day or Day One</a>
+</p>
+
+---
+
 # Mistake Notebook (دفتر الأخطاء)
 
 A notebook for the mistakes you make while studying and in exams. Log a mistake with its subject, lesson and the reason you made it. The app schedules reviews, shows what you get wrong most, and tells you which reason is behind most of your mistakes.
