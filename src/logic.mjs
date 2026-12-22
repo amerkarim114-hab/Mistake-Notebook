@@ -33,7 +33,7 @@ export function daysBetween(a, b) {
 export function makeEntry(input, today, id) {
   const need = (k) => { const v = String(input[k] ?? "").trim(); if (!v) throw new Error("missing " + k); return v; };
   const cause = String(input.cause || "");
-  if (!(cause in CAUSES)) throw new Error("bad cause");
+  if (!Object.hasOwn(CAUSES, cause)) throw new Error("bad cause");
   return {
     id: id || "m" + Math.random().toString(36).slice(2, 10),
     createdAt: today,
@@ -110,13 +110,13 @@ export function importData(json, existing = []) {
   const added = [];
   let skipped = 0;
   for (const e of data.entries) {
-    const ok = e && typeof e.id === "string" && e.cause in CAUSES && e.subject && e.question && e.correct && /^\d{4}-\d{2}-\d{2}$/.test(e.createdAt || "");
+    const ok = e && typeof e.id === "string" && Object.hasOwn(CAUSES, e.cause) && e.subject && e.question && e.correct && /^\d{4}-\d{2}-\d{2}$/.test(e.createdAt || "");
     if (!ok || have.has(e.id)) { skipped++; continue; }
     have.add(e.id);
     added.push({
       id: e.id, createdAt: e.createdAt, subject: String(e.subject), chapter: String(e.chapter || ""), question: String(e.question),
       myAnswer: String(e.myAnswer || ""), correct: String(e.correct), cause: e.cause, note: String(e.note || ""),
-      stage: Number.isInteger(e.stage) ? e.stage : 0, due: e.due && /^\d{4}-\d{2}-\d{2}$/.test(e.due) ? e.due : null,
+      stage: Number.isInteger(e.stage) && e.stage >= 0 && e.stage <= INTERVALS.length ? e.stage : 0, due: e.due && /^\d{4}-\d{2}-\d{2}$/.test(e.due) ? e.due : null,
       mastered: !!e.mastered, history: Array.isArray(e.history) ? e.history.filter((h) => h && h.day && (h.result === "got" || h.result === "missed")) : [],
     });
   }
