@@ -83,3 +83,16 @@ test("export then import round-trips, skips duplicates and bad rows", () => {
   assert.throws(() => importData("not json"), /JSON/);
   assert.throws(() => importData(JSON.stringify({ app: "other", entries: [] })), /دفتر/);
 });
+
+
+test("reject inherited cause names and bound imported review stages", () => {
+  const e = mk({}, "2026-12-01", "validation");
+  const data = JSON.stringify({ app: "mistake-notebook", entries: [
+    { ...e, id: "bad", cause: "toString" },
+    { ...e, id: "stage", stage: -1 }
+  ] });
+  const r = importData(data);
+  assert.equal(r.skipped, 1);
+  assert.equal(r.entries[0].stage, 0);
+  assert.throws(() => mk({ cause: "toString" }, "2026-12-01", "bad"));
+});
